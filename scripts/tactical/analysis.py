@@ -172,7 +172,7 @@ def player_cases(players,teams,c,out):
             for metric in ['Goals','Goals_per90','每90min射门数']:
                 if metric not in players:
                     continue
-                # Compare each metric's top ten independently, as in the final thesis.
+                # Compare each metric's top ten independently in the current sample.
                 pool=players[(players.Season==s)&(players.Player!=player)].dropna(subset=[metric])
                 if pool.Player.duplicated().any():
                     # Transfer totals cannot be reconstructed reliably from leaderboard fragments.

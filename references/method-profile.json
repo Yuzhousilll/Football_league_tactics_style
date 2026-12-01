@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "statement": "当前分析使用12项风格指标进行因子分析与K-means聚类，使用8项场均动作指标进行PCA；全部数值、因子方向和类别编号由当前联赛与赛季样本重新计算。",
+  "baseline": {
+    "league": "premier-league",
+    "season_start": "2016-2017",
+    "season_end": "2024-2025",
+    "team_season_rows": 180,
+    "style_variables": 12,
+    "action_variables": 8,
+    "clusters": 4
+  },
+  "definitions": {
+    "cross_share_of_shots_and_crosses": "传中数 / (射门数 + 传中数)",
+    "factor_variance": "FA载荷平方和 / 标准化指标个数",
+    "pca_variance": "PCA各保留成分解释方差比之和",
+    "sign_rule": "绝对载荷最大项取正方向",
+    "points_extension": "可选，使用真实积分并按赛季留出验证"
+  }
+}

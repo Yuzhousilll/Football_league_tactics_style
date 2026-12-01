@@ -51,6 +51,9 @@ def charts(teams,style,action,players,c,out):
     target=out/'figures'; target.mkdir()
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'path'})
     def save(fig,name,caption):
+        for ax in fig.axes:
+            if ax.get_legend() is not None:
+                ax.legend(loc='upper left',bbox_to_anchor=(1.02,1),borderaxespad=0,fontsize=8,frameon=False)
         fig.tight_layout(); fig.savefig(target/f'{name}.svg',bbox_inches='tight'); fig.savefig(target/f'{name}.png',dpi=160,bbox_inches='tight'); plt.close(fig)
         figures.append((name,caption))
     trends=teams.groupby('Season')[[x for x in ['goals_per_match','goals_against_per_match'] if x in teams]].mean()
@@ -79,7 +82,7 @@ def charts(teams,style,action,players,c,out):
     return figures
 
 
-def build_report(c,teams,style,action,players,summary,provenance,notes,thesis,out):
+def build_report(c,teams,style,action,players,summary,provenance,notes,methods,out):
     figs=charts(teams,style,action,players,c,out)
     html_parts=[]; md_parts=[]
     def heading(text,level=2):
@@ -102,13 +105,13 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,thesis,ou
     heading('摘要')
     available=[name for name,key in [('战术因子模型','style'),('动作主成分模型','action')] if summary[key]['status']=='ok']
     para(f'本报告以{LEAGUES[c["league"]]["name"]}的赛季统计为基础，完成数据覆盖检查、联赛风格识别及指定球队和球员的描述分析。当前可用模型：'+('、'.join(available) if available else '样本或指标不足，保留描述统计')+'。所有数值均由本次选定样本重新计算。')
-    heading('1 引言')
+    heading('1 分析任务与范围')
     para('研究围绕联赛格局、球队场上表现与球员贡献三个层面展开。重点观察指标结构与赛季变化，并通过具体案例建立宏观模型与个体表现的联系。')
     para('指定球队：'+('、'.join(c['teams']) or '无')+'。指定球员：'+('、'.join(c['players']) or '无')+'。球队与球员选择仅用于案例展示，模型始终在所选联赛和时间范围内的全部可用球队上拟合。')
-    heading('2 研究方法')
-    para('报告结构以论文最终版的引言、研究方法、联赛战术风格、球队成绩竞争力、球员角色、结论与展望六部分为基础。对赛季统计按实际比赛场次或出场分钟转换，比例变量保持原比例口径。')
+    heading('2 数据与分析方法')
+    para('报告按任务范围、数据质量、战术风格、球队动作、球员案例和分析结论组织。对赛季统计按实际比赛场次或出场分钟转换，比例变量保持原比例口径。')
     para('风格模型使用12项指标，标准化后拟合因子分析，并依据相关矩阵特征值大于1选择因子数；随后对共同因子得分进行K-means聚类。动作模型使用8项场均行为指标进行PCA，以保留主成分的解释方差比归一化加权形成动作综合指数。')
-    para('跨赛季共用标准化器与载荷。每个因子或主成分以绝对载荷最大项为正向固定符号；本次聚类按中心排序编号。更换样本后因子含义及聚类标签须重新解释，不能套用原论文的固定名称。')
+    para('跨赛季共用标准化器与载荷。每个因子或主成分以绝对载荷最大项为正向固定符号；本次聚类按中心排序编号。更换样本后因子含义及聚类标签须重新解释，按本次完整载荷表解释。')
     para('模型指标缺失比例超过配置阈值时跳过相应模型；样本数至少为30且不少于指标数的5倍。其余少量缺失使用本次模型样本的中位数填补并记录数量；这些阈值是本工具的运行约束，不是统计充分性的证明。')
     heading('2.1 数据质量与覆盖',3)
     counts=teams.groupby('Season').size().rename('球队数').reset_index(); add_table(counts)
@@ -136,14 +139,14 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,thesis,ou
         means=teams.groupby('Season').goals_per_match.mean().dropna()
         if len(means)>1:
             para(f'联赛球队等权场均进球从 {means.index[0]} 的 {means.iloc[0]:.3f} 变化到 {means.index[-1]} 的 {means.iloc[-1]:.3f}。该变化描述进球产出，不单独证明压迫强度或空间控制变化。')
-    heading('4 球队成绩竞争力评估')
+    heading('4 球队动作结构与案例')
     am=summary['action']
     if am['status']=='ok':
         para(f'动作主成分模型纳入 {am["n"]} 个观测，保留 {am["components"]} 个主成分，累计解释方差为 {am["explained_total"]:.2%}。该指数是场上动作结构的综合代理，分值或指数排名不等于联赛实力的确定排序。')
         d=am['diagnostics']; para('动作模型适配性：'+(f'KMO={d["kmo"]:.3f}，Bartlett p={d["bartlett_p"]:.3g}。' if d.get('kmo') is not None else d['note']))
         figure('team_action')
-        for team in c['teams']:
-            heading('4.1 '+team,3)
+        for index, team in enumerate(c['teams'], 1):
+            heading(f'4.{index} '+team,3)
             rows=action[action.Squad==team].sort_values('Season')
             add_table(rows,['Season','action_index','index_rank','points'],limit=100)
             absent=sorted(set(c['seasons'])-set(rows.Season))
@@ -153,13 +156,13 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,thesis,ou
                 para(f'本次样本中，该球队动作指数的首末观测分别为 {rows.action_index.iloc[0]:.3f} 与 {rows.action_index.iloc[-1]:.3f}；解释其变化需同时考察各主成分、实际积分及比赛背景。')
     else:
         para('本节模型未生成：'+am['reason'])
-    heading('5 球员角色分析')
+    heading('5 球员产出与事件案例')
     if not c['players']:
         para('本次未指定球员，不生成球员案例。')
     else:
         figure('player_goals')
-        for player in c['players']:
-            heading('5.1 '+player,3)
+        for index, player in enumerate(c['players'], 1):
+            heading(f'5.{index} '+player,3)
             rows=players[players.Player==player].sort_values(['Season','Squad'])
             add_table(rows,['Season','Squad','Goals','Assists','Goals_per90','team_goal_share'],limit=100)
             coverage=summary['players']['coverage'][player]
@@ -168,24 +171,22 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,thesis,ou
         para('球员进球占比按同联赛、同赛季、同球队匹配计算。球员跨队赛季保留分队记录，不将多队合计行当作某支球队的数据。只有提供实际分钟时才计算每90分钟指标。')
         peer_path=out/'player_peer_comparison.csv'
         if peer_path.exists():
-            heading('5.2 同项指标横向对比',3)
+            heading(f'5.{len(c["players"])+1} 同项指标横向对比',3)
             add_table(pd.read_csv(peer_path),['Player','Season','metric','player_value','peer_top_n','peer_mean'])
             para('各指标分别排除研究球员后，取本次其余可用球员记录的前10名；不足10名时使用实际人数。榜单均值不是全联赛平均，也不是同位置匹配后的对照组。转会分队记录导致同名重复的赛季不做该项比较。')
         if summary.get('event',{}).get('status')=='ok':
-            heading('5.3 球队事件前后对比',3)
+            heading(f'5.{len(c["players"])+2} 球队事件前后对比',3)
             ev=summary['event'];para(f'{ev["player"]}：{ev["season"]} {ev["label"]}；观察球队 {ev["team"]}。事件前 {len(ev["pre_seasons"])} 季，事件后 {len(ev["post_seasons"])} 季。')
             add_table(pd.read_csv(out/'event_comparison.csv'))
             para(ev['interpretation'])
         elif summary.get('event',{}).get('status')=='unavailable':
             para('事件前后对比未生成：'+summary['event']['reason'])
         para('赛季汇总数据可以反映产出和结构差异；关于内收、牵制防线、制造空间及加盟影响的判断，需要比赛录像、事件或追踪数据支持。当前报告不将描述差异表述为球员造成的因果效应。')
-    heading('6 结论与展望')
+    heading('6 分析结论与后续任务')
     para(f'本次研究覆盖 {len(c["seasons"])} 个赛季、{teams.Squad.nunique()} 支不同球队。联赛模型与球队、球员案例采用同一范围和数据口径，分析结果可以回溯到附录中的数据文件。')
     para('更换联赛或赛季后需要重新拟合与检验。聚类标签、载荷方向与模型分数只在本次样本内解释。数据完整性、联赛间统计定义差异、升降级造成的样本变动及小样本不确定性均会影响结论。')
-    heading('参考来源与论文依据')
-    para(thesis.get('statement','论文依据尚未配置；请先导入最终版 Word 和 PDF。'))
-    for record in thesis.get('sources',[]):
-        para(f'{record["format"]} 校验摘要：{record["sha256"]}；状态：{record["status"]}。')
+    heading('方法说明与数据来源')
+    para(methods.get('statement', '方法定义见 references/analysis-methods.md；统计结果由本次配置重新计算。'))
     para('统计方法实现参考：scikit-learn 的 FactorAnalysis、PCA 与 KMeans 官方文档。FA 的共同方差与 PCA 的解释方差分别报告。')
     html_parts.append('<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FactorAnalysis.html">FactorAnalysis 文档</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html">PCA 文档</a></p>')
     md_parts.append('[FactorAnalysis 文档](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FactorAnalysis.html) · [PCA 文档](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)\n')
