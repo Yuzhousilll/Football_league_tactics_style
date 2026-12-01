@@ -1,0 +1,50 @@
+{
+  "league": "premier-league",
+  "season_start": "2016-2017",
+  "season_end": "2025-2026",
+  "teams": [
+    "Manchester Utd",
+    "Manchester City"
+  ],
+  "players": [
+    "Erling Haaland"
+  ],
+  "event": {
+    "team": "Manchester City",
+    "player": "Erling Haaland",
+    "season": "2022-2023",
+    "label": "加盟"
+  },
+  "aliases": {
+    "teams": {
+      "Manchester United": "Manchester Utd"
+    },
+    "players": {}
+  },
+  "source": {
+    "mode": "csv",
+    "teams_csv": "teams.csv",
+    "players_csv": "players.csv",
+    "metadata_json": "import-manifest.json",
+    "expected_teams_per_season": {
+      "2016-2017": 20,
+      "2017-2018": 20,
+      "2018-2019": 20,
+      "2019-2020": 20,
+      "2020-2021": 20,
+      "2021-2022": 20,
+      "2022-2023": 20,
+      "2023-2024": 20,
+      "2024-2025": 20,
+      "2025-2026": 20
+    }
+  },
+  "model": {
+    "clusters": 4,
+    "max_factors": 6,
+    "missing_threshold": 0.2,
+    "random_state": 42,
+    "points_extension": false,
+    "exclude_variables": []
+  }
+}

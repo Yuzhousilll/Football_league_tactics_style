@@ -48,6 +48,20 @@ python3 -m venv .venv
 
 支持英超、西甲、德甲、意甲、法甲。归档只属于英超；其他联赛和范围使用真实CSV、保存的HTML或在线来源。`configs/custom-league.json` 为需要提供CSV的配置示例。参考 [数据约定](references/data-contract.md)、[方法约定](references/analysis-methods.md) 与 [报告规范](references/report-standard.md)。来源返回403/429时停止。
 
+## 扩展至2025–2026
+
+已使用保存的FBref实测数据接入20支球队、每队38场，合并后为10赛季、200个球队赛季观测。默认9赛季归档保持独立。
+
+新增赛季整季缺少“场均赢得点球数”：原12项风格指标与8项动作指标的模型会报告不可用。另提供显式剔除此项的配置，按11项风格指标与7项动作指标对全部赛季重新拟合：
+
+```bash
+.venv/bin/python scripts/football_agent.py plan --config data/season-extension-2025-2026/config.reduced.json
+.venv/bin/python scripts/football_agent.py run --config data/season-extension-2025-2026/config.reduced.json --output reports/premier-league-through-2026
+.venv/bin/python scripts/football_agent.py verify reports/premier-league-through-2026
+```
+
+此方案不填补整季缺失，状态保留为 `completed_with_limits`，并明确列出被剔除指标。严格保留原指标时使用同目录的 `config.strict.json`。原始数据指纹与导入说明见该目录的 `import-manifest.json`，详细验证见 [2025–2026接入验证](docs/SEASON_2025_2026_VALIDATION.md)。
+
 ## 验证与复用
 
 ```bash

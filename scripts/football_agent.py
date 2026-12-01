@@ -27,6 +27,8 @@ def plan(config):
         paths = [resolve(c, source['team_html'][s]) for s in c['seasons']]
     if source['mode'] in {'html', 'online'}:
         paths += [resolve(c, p) for s, p in source.get('player_html', {}).items() if s in c['seasons']]
+    if source.get('metadata_json'):
+        paths.append(resolve(c,source['metadata_json']))
     missing = [str(p) for p in paths if not p.is_file()]
     if missing:
         raise ValueError('缺少输入文件：' + '、'.join(missing))

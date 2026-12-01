@@ -66,6 +66,13 @@ def load_config(path):
         raise ValueError('max_factors 必须为正整数')
     if not 0 <= m['missing_threshold'] <= .5:
         raise ValueError('missing_threshold 必须在 0 至 0.5 之间')
+    excluded=m.setdefault('exclude_variables',[])
+    if not isinstance(excluded,list) or any(not isinstance(x,str) for x in excluded):
+        raise ValueError('exclude_variables 必须为模型指标名称列表')
+    if len(set(excluded))!=len(excluded) or not set(excluded)<=set(STYLE+ACTION):
+        raise ValueError('exclude_variables 含重复或未知指标')
+    if any(len([x for x in base if x not in excluded])<2 for base in [STYLE,ACTION]):
+        raise ValueError('每个模型剔除指标后至少保留2项')
     c.setdefault('source', {'mode': 'archive', 'root': '..'})
     s = c['source']
     if s.get('mode') not in {'archive', 'csv', 'html', 'online'}:
@@ -75,6 +82,10 @@ def load_config(path):
     c['_config_dir'] = str(path.parent)
     c['_config_path'] = str(path)
     return c
+
+
+def model_variables(c, base):
+    return [x for x in base if x not in c['model'].get('exclude_variables',[])]
 
 
 def resolve(c, value):

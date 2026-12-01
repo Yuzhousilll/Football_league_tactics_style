@@ -140,6 +140,11 @@ def team_metrics(tables):
         table=tables.get(table_id)
         if table is None:
             continue
+        # FBref keeper tables use gk_* data-stat names in current exports.
+        if table_id == 'stats_squads_keeper_for':
+            table=table.rename(columns={new:old for new,old in
+                [('gk_clean_sheets','clean_sheets'),('gk_shots_on_target_against','shots_on_target_against')]
+                if new in table and old not in table})
         table=table.rename(columns={'team':'Squad','squad':'Squad',**mapping})
         keep=['Squad']+[v for v in mapping.values() if v in table]
         base=base.merge(table[keep],on='Squad',how='left',validate='one_to_one')
@@ -207,6 +212,12 @@ def load_data(c,out):
             p=pd.DataFrame(columns=['league','Season','Squad','Player'])
     else:
         t,p,provenance,notes=html_source(c,out)
+    if c['source'].get('metadata_json'):
+        import json
+        metadata_path=resolve(c,c['source']['metadata_json'])
+        metadata=json.loads(metadata_path.read_text(encoding='utf-8'))
+        provenance.append(fingerprint(metadata_path,'import_metadata'))
+        notes.extend(metadata.get('notes',[]))
     t,p=validate_frame(t,c),validate_frame(p,c,True)
     validate_coverage(t,p,c)
     if not p.empty and 'Minutes' in p:
