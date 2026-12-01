@@ -1,0 +1,52 @@
+{
+  "season": "2025-2026",
+  "source_url": "https://fbref.com/en/comps/9/2025-2026/2025-2026-Premier-League-Stats",
+  "inputs": [
+    {
+      "kind": "repository_archive",
+      "sha256": "338147da40872978756305c661bbd06c315d5dfa12a909274f9bcca9e66197bc",
+      "filename": "style_metrics_all.csv"
+    },
+    {
+      "kind": "repository_archive",
+      "sha256": "f5ef7e284a6081ad0bd83bd3fcfa5f1b48929240de808251e8f1aac31271a284",
+      "filename": "all_stats.csv"
+    },
+    {
+      "kind": "repository_archive",
+      "sha256": "04feafe0bc96b330b61aa63a26bb70a29f6a924b39482c3b63d1527d4d890745",
+      "filename": "all_top_stats.csv"
+    },
+    {
+      "filename": "25-26.html",
+      "sha256": "76c74f81d584fc7718bad3b60464203f41ede8d8781b00cd731872a2c5b62f88",
+      "kind": "user_saved_fbref",
+      "url": "https://fbref.com/en/comps/9/2025-2026/2025-2026-Premier-League-Stats"
+    },
+    {
+      "filename": "top_leaders.csv",
+      "sha256": "f0a4b0afd7af274d18b1361633cff38f0922a80415f3b894582544a2720602dd",
+      "kind": "user_saved_fbref",
+      "url": "https://fbref.com/en/comps/9/2025-2026/2025-2026-Premier-League-Stats"
+    }
+  ],
+  "added_team_rows": 20,
+  "added_player_rows": 37,
+  "new_season_missing": {
+    "penalties_won_per_match": 20
+  },
+  "excluded_transfer_metric_rows": 2,
+  "team_aliases": {
+    "Newcastle": "Newcastle United",
+    "West Ham": "West Ham United",
+    "Nottingham": "Nottingham Forest",
+    "Tottenham": "Tottenham Hotspur"
+  },
+  "notes": [
+    "历史球员数据仅覆盖排行榜入选条目；未上榜表示缺测，不表示该项为零。",
+    "历史 cross_share_of_touches 实际分母为射门数与传中数之和；已更名，不解释为触球占比。",
+    "新增2025-2026来自本地保存的FBref页面与榜单，20支球队均38场；字段缺失：{'penalties_won_per_match': 20}。",
+    "球队别名显式映射：{'Newcastle': 'Newcastle United', 'West Ham': 'West Ham United', 'Nottingham': 'Nottingham Forest', 'Tottenham': 'Tottenham Hotspur'}。",
+    "新增球员榜单排除2条多队合计条目；保留分队记录，不把合计行归给单一球队。"
+  ]
+}

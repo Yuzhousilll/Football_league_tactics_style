@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 os.environ.setdefault('MPLCONFIGDIR',str(Path(tempfile.gettempdir())/'football-report-matplotlib'))
-from tactical.config import load_config, public_config
+from tactical.config import load_config, public_config, STYLE, ACTION, model_variables
 from tactical.data import load_data
 from tactical.analysis import style_model, action_model, points_model, player_cases, event_comparison
 from tactical.report import build_report
@@ -60,6 +60,9 @@ def run(config, output, on_event=None):
         summary['points']=points_model(teams,c,working) if c['model'].get('points_extension',False) else {'status':'not_requested','reason':'积分回顾扩展未启用'}
         event('points',status=summary['points']['status'])
         methods=json.loads((ROOT/'references'/'method-profile.json').read_text(encoding='utf-8'))
+        methods['active_variables']={'style':model_variables(c,STYLE),'action':model_variables(c,ACTION)}
+        methods['excluded_variables']=c['model'].get('exclude_variables',[])
+        methods['statement']=f'本次使用{len(methods["active_variables"]["style"])}项风格指标和{len(methods["active_variables"]["action"])}项动作指标，按当前样本重新计算。'
         build_report(c,teams,styles,actions,cases,summary,provenance,notes,methods,working)
         event('report',status='ok')
         write_json(working/'analysis.json',summary)

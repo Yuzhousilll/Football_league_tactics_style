@@ -41,6 +41,8 @@ def verify_report(output, check_inputs=True):
             if state not in allowed:
                 errors.append(f'未知模型状态：{key}={state}')
             if state == 'ok':
+                if analysis[key].get('excluded_variables'):
+                    warnings.append(f'{key} 显式剔除指标：'+', '.join(analysis[key]['excluded_variables']))
                 for name in names:
                     if name not in hashes or not (root / name).is_file():
                         errors.append(f'{key} 声称可用但缺少产物：{name}')

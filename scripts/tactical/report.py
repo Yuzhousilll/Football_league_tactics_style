@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from .config import PROJECT_NAME, LEAGUES
+from .config import PROJECT_NAME, LEAGUES, STYLE, ACTION, model_variables
 
 LABELS={'Season':'赛季','Squad':'球队','Player':'球员','Goals':'进球','Assists':'助攻','Minutes':'分钟',
         'Goals_per90':'每90分钟进球','Assists_per90':'每90分钟助攻','team_goal_share':'球队进球占比',
@@ -110,7 +110,9 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,methods,o
     para('指定球队：'+('、'.join(c['teams']) or '无')+'。指定球员：'+('、'.join(c['players']) or '无')+'。球队与球员选择仅用于案例展示，模型始终在所选联赛和时间范围内的全部可用球队上拟合。')
     heading('2 数据与分析方法')
     para('报告按任务范围、数据质量、战术风格、球队动作、球员案例和分析结论组织。对赛季统计按实际比赛场次或出场分钟转换，比例变量保持原比例口径。')
-    para('风格模型使用12项指标，标准化后拟合因子分析，并依据相关矩阵特征值大于1选择因子数；随后对共同因子得分进行K-means聚类。动作模型使用8项场均行为指标进行PCA，以保留主成分的解释方差比归一化加权形成动作综合指数。')
+    para(f'风格模型使用{len(model_variables(c,STYLE))}项指标，标准化后拟合因子分析，并依据相关矩阵特征值大于1选择因子数；随后对共同因子得分进行K-means聚类。动作模型使用{len(model_variables(c,ACTION))}项场均行为指标进行PCA，以保留主成分的解释方差比归一化加权形成动作综合指数。')
+    if c['model'].get('exclude_variables'):
+        para('本次显式剔除指标：'+', '.join(c['model']['exclude_variables'])+'。在全部赛季使用同一指标集合重新拟合；结果属于调整指标后的模型。')
     para('跨赛季共用标准化器与载荷。每个因子或主成分以绝对载荷最大项为正向固定符号；本次聚类按中心排序编号。更换样本后因子含义及聚类标签须重新解释，按本次完整载荷表解释。')
     para('模型指标缺失比例超过配置阈值时跳过相应模型；样本数至少为30且不少于指标数的5倍。其余少量缺失使用本次模型样本的中位数填补并记录数量；这些阈值是本工具的运行约束，不是统计充分性的证明。')
     heading('2.1 数据质量与覆盖',3)
@@ -186,7 +188,7 @@ def build_report(c,teams,style,action,players,summary,provenance,notes,methods,o
     para(f'本次研究覆盖 {len(c["seasons"])} 个赛季、{teams.Squad.nunique()} 支不同球队。联赛模型与球队、球员案例采用同一范围和数据口径，分析结果可以回溯到附录中的数据文件。')
     para('更换联赛或赛季后需要重新拟合与检验。聚类标签、载荷方向与模型分数只在本次样本内解释。数据完整性、联赛间统计定义差异、升降级造成的样本变动及小样本不确定性均会影响结论。')
     heading('方法说明与数据来源')
-    para(methods.get('statement', '方法定义见 references/analysis-methods.md；统计结果由本次配置重新计算。'))
+    para(f'默认基准为{len(STYLE)}项风格指标和{len(ACTION)}项动作指标；本次分别采用{len(model_variables(c,STYLE))}项和{len(model_variables(c,ACTION))}项，详见参数与analysis.json。')
     para('统计方法实现参考：scikit-learn 的 FactorAnalysis、PCA 与 KMeans 官方文档。FA 的共同方差与 PCA 的解释方差分别报告。')
     html_parts.append('<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FactorAnalysis.html">FactorAnalysis 文档</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html">PCA 文档</a></p>')
     md_parts.append('[FactorAnalysis 文档](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.FactorAnalysis.html) · [PCA 文档](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)\n')

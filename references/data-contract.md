@@ -47,3 +47,13 @@
 `clusters` 默认4；`max_factors` 默认6；`missing_threshold` 默认0.2；`random_state` 默认42。样本少于30或每指标5倍时跳过对应模型。指标缺失率超阈值或为常量时不强行拟合；其余缺失按模型样本中位数填补并留记录。`points_extension` 默认false，显式开启时才运行按赛季留出验证的积分回顾模型。
 
 `event` 为可选案例事件，包含 `team,player,season,label`。球员和球队必须在本次案例列表中；该赛季及之后为事件后，之前为事件前。前后至少各一个实际赛季才比较，不把描述差异解释成球员因果影响。更换案例时同时更新或删除event。默认事件配置为哈兰德2022–2023赛季加盟曼城。
+
+## 新赛季与指标缺失
+
+`scripts/extend_archive.py` 接收紧接基础归档范围的赛季、保存的FBref球队HTML和 `metric,player,squad,value` 格式的球员榜单CSV，生成合并数据、来源摘要及配置。仅接受20队、每队38场的完整英超赛季。显式映射球队别名，排除球员多队合计条目。
+
+CSV来源可通过 `source.metadata_json` 关联导入摘要；摘要进入输入校验清单，其中的来源与缺失说明进入报告。当前HTML导入兼容守门员字段 `gk_clean_sheets`、`gk_shots_on_target_against` 及旧名称。
+
+某指标在任一赛季全部为空时，跳过相关模型。整季缺测不能通过跨赛季中位数补齐。需要使用其他指标集合时，在 `model.exclude_variables` 显式列出待剔除字段；该集合统一作用于全部赛季，报告与模型状态保留调整说明，整体状态为 `completed_with_limits`。
+
+2025–2026的本地实测快照缺少全季 `penalties_won_per_match`。`data/season-extension-2025-2026/config.strict.json` 保留原12/8指标并输出模型不可用原因；`config.reduced.json` 显式排除此项，使用11项风格指标与7项动作指标重新计算10赛季、200个观测。原始9赛季归档不改写。

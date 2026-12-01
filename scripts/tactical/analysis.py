@@ -11,7 +11,7 @@ from sklearn.metrics import mean_absolute_error, r2_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.exceptions import ConvergenceWarning
 
-from .config import STYLE, ACTION
+from .config import STYLE, ACTION, model_variables
 
 
 def prepare(df, variables, c):
@@ -19,6 +19,14 @@ def prepare(df, variables, c):
     if absent:
         return None, {'status':'unavailable','reason':f'缺少模型指标：{", ".join(absent)}'}
     values=df[variables].copy()
+    if 'Season' in df:
+        # Whole-season gaps are a source-coverage issue, not isolated missing cells.
+        gaps={str(s):[x for x in variables if frame[x].isna().all()]
+              for s,frame in df.groupby('Season')}
+        gaps={s:cols for s,cols in gaps.items() if cols}
+        if gaps:
+            return None, {'status':'unavailable','reason':f'整季指标全缺失，无法用跨季中位数补齐：{gaps}',
+                          'season_missing_variables':gaps}
     missing=values.isna().mean()
     excess=missing[missing>c['model']['missing_threshold']]
     if not excess.empty:
@@ -59,13 +67,15 @@ def orient(components, scores):
 
 
 def style_model(df,c,out):
-    ready,meta=prepare(df,STYLE,c)
+    variables=model_variables(c,STYLE)
+    ready,meta=prepare(df,variables,c)
+    meta.update({'variables':variables,'excluded_variables':[x for x in STYLE if x not in variables]})
     if ready is None:
         return meta,None
     work,x=ready
     meta['diagnostics']=diagnostics(x)
     eigen=np.linalg.eigvalsh(np.corrcoef(x,rowvar=False))[::-1]
-    nf=max(1,min(int((eigen>1).sum()),c['model']['max_factors'],len(STYLE)-1))
+    nf=max(1,min(int((eigen>1).sum()),c['model']['max_factors'],len(variables)-1))
     fa=FactorAnalysis(n_components=nf,random_state=c['model']['random_state'],max_iter=2000)
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter('always',ConvergenceWarning)
@@ -74,7 +84,7 @@ def style_model(df,c,out):
         return {'status':'unavailable','reason':'因子分析未收敛；未输出模型结论'},None
     components,scores=orient(fa.components_,scores)
     factors=[f'F{i+1}' for i in range(nf)]
-    loading=pd.DataFrame(components.T,index=STYLE,columns=factors)
+    loading=pd.DataFrame(components.T,index=variables,columns=factors)
     loading['communality']=(components**2).sum(axis=0)
     loading.rename_axis('variable').to_csv(out/'factor_loadings.csv',encoding='utf-8-sig')
     result=work[['league','Season','Squad']].reset_index(drop=True)
@@ -97,13 +107,15 @@ def style_model(df,c,out):
     result.to_csv(out/'factor_scores.csv',index=False,encoding='utf-8-sig')
     result.groupby('Season')[factors].mean().to_csv(out/'factor_trends.csv')
     meta.update({'factors':nf,'correlation_eigenvalues':eigen.tolist(),
-                 'common_variance_share':float((components**2).sum()/len(STYLE)),
+                 'common_variance_share':float((components**2).sum()/len(variables)),
                  'top_loadings':{f:loading[f].reindex(loading[f].abs().sort_values(ascending=False).index).head(3).to_dict() for f in factors}})
     return meta,result
 
 
 def action_model(df,c,out):
-    ready,meta=prepare(df,ACTION,c)
+    variables=model_variables(c,ACTION)
+    ready,meta=prepare(df,variables,c)
+    meta.update({'variables':variables,'excluded_variables':[x for x in ACTION if x not in variables]})
     if ready is None:
         return meta,None
     work,x=ready
@@ -121,7 +133,7 @@ def action_model(df,c,out):
         if field in work:
             result[field]=work[field].to_numpy()
     result.to_csv(out/'action_scores.csv',index=False,encoding='utf-8-sig')
-    loadings=pd.DataFrame(components.T*np.sqrt(full.explained_variance_[:k]),index=ACTION,columns=cols)
+    loadings=pd.DataFrame(components.T*np.sqrt(full.explained_variance_[:k]),index=variables,columns=cols)
     loadings.rename_axis('variable').to_csv(out/'action_loadings.csv',encoding='utf-8-sig')
     meta.update({'components':k,'explained_variance_ratio':full.explained_variance_ratio_[:k].tolist(),
                  'explained_total':float(full.explained_variance_ratio_[:k].sum()),'weights':weights.tolist(),

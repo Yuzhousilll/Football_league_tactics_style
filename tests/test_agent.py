@@ -97,6 +97,14 @@ class Agent(unittest.TestCase):
         result = json.loads(process.stdout)
         self.assertEqual(result['status'], 'ok')
         self.assertEqual(result['team_rows'], 180)
+        expanded = subprocess.run([sys.executable, str(target / 'scripts/football_agent.py'), 'run',
+                                  '--config', str(target / 'data/season-extension-2025-2026/config.reduced.json'),
+                                  '--output', str(self.base / 'packaged-2026-report')],
+                                 cwd=self.base, capture_output=True, text=True, check=True)
+        expanded_result = json.loads(expanded.stdout)
+        self.assertEqual(expanded_result['team_rows'], 200)
+        self.assertEqual(expanded_result['models']['style'], 'ok')
+        self.assertEqual(expanded_result['status'], 'completed_with_limits')
 
 
 if __name__ == '__main__':

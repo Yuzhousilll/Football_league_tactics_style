@@ -1,0 +1,32 @@
+test_failure_preserves_trace_and_leaves_no_partial_report (test_agent.Agent.test_failure_preserves_trace_and_leaves_no_partial_report) ... ok
+test_missing_source_stops_before_execution (test_agent.Agent.test_missing_source_stops_before_execution) ... ok
+test_one_season_delivers_explicit_model_limits (test_agent.Agent.test_one_season_delivers_explicit_model_limits) ... ok
+test_package_runs_from_another_directory (test_agent.Agent.test_package_runs_from_another_directory) ... ok
+test_plan_is_offline_and_has_no_report_side_effects (test_agent.Agent.test_plan_is_offline_and_has_no_report_side_effects) ... ok
+test_real_agent_validates_and_detects_tampering (test_agent.Agent.test_real_agent_validates_and_detects_tampering) ... ok
+test_actual_match_denominator_and_zero (test_reports.Reports.test_actual_match_denominator_and_zero) ... ok
+test_alias_is_applied_to_request_and_data (test_reports.Reports.test_alias_is_applied_to_request_and_data) ... ok
+test_archive_real_points_and_leaderboard_missingness (test_reports.Reports.test_archive_real_points_and_leaderboard_missingness) ... ok
+test_blocked_site_stops_without_retry (test_reports.Reports.test_blocked_site_stops_without_retry) ... ok
+test_case_selection_does_not_change_league_model (test_reports.Reports.test_case_selection_does_not_change_league_model) ... ok
+test_comment_and_view_source_html (test_reports.Reports.test_comment_and_view_source_html) ... ok
+test_event_comparison_real_data_and_missing_preperiod (test_reports.Reports.test_event_comparison_real_data_and_missing_preperiod) ... ok
+test_failed_run_leaves_no_report (test_reports.Reports.test_failed_run_leaves_no_report) ... ok
+test_invalid_season_and_reversed_range (test_reports.Reports.test_invalid_season_and_reversed_range) ... ok
+test_low_sample_missing_constant_models_skip (test_reports.Reports.test_low_sample_missing_constant_models_skip) ... ok
+test_missing_season_or_unknown_player_rejected (test_reports.Reports.test_missing_season_or_unknown_player_rejected) ... ok
+test_normalized_duplicate_and_nonfinite_rejected (test_reports.Reports.test_normalized_duplicate_and_nonfinite_rejected) ... ok
+test_other_league_cannot_relabel_archive (test_reports.Reports.test_other_league_cannot_relabel_archive) ... ok
+test_other_league_synthetic_pipeline (test_reports.Reports.test_other_league_synthetic_pipeline) ... ok
+test_portable_real_baseline_and_existing_output_preserved (test_reports.Reports.test_portable_real_baseline_and_existing_output_preserved) ... ok
+test_current_and_legacy_keeper_field_names (test_season_extension.SeasonExtension.test_current_and_legacy_keeper_field_names) ... ok
+test_explicit_reduced_model_recomputes_all_200_rows (test_season_extension.SeasonExtension.test_explicit_reduced_model_recomputes_all_200_rows) ... ok
+test_partial_season_and_mismatched_season_are_rejected (test_season_extension.SeasonExtension.test_partial_season_and_mismatched_season_are_rejected) ... ok
+test_real_new_season_coverage_and_strict_model_limit (test_season_extension.SeasonExtension.test_real_new_season_coverage_and_strict_model_limit) ... ok
+test_unknown_or_excessive_variable_exclusions_rejected (test_season_extension.SeasonExtension.test_unknown_or_excessive_variable_exclusions_rejected) ... ok
+test_whole_season_gap_cannot_be_hidden_by_global_threshold (test_season_extension.SeasonExtension.test_whole_season_gap_cannot_be_hidden_by_global_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 9.092s
+
+OK

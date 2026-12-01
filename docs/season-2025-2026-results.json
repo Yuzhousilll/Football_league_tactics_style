@@ -1,0 +1,93 @@
+{
+  "season": "2025-2026",
+  "source_mode": "saved_fbref_html_and_leaderboard_csv",
+  "added_team_rows": 20,
+  "total_team_rows": 200,
+  "seasons": 10,
+  "matches_per_new_team": 38,
+  "new_season_missing": {
+    "penalties_won_per_match": 20
+  },
+  "strict": {
+    "status": "completed_with_limits",
+    "errors": [],
+    "warnings": [
+      "style：整季指标全缺失，无法用跨季中位数补齐：{'2025-2026': ['penalties_won_per_match']}",
+      "action：整季指标全缺失，无法用跨季中位数补齐：{'2025-2026': ['penalties_won_per_match']}"
+    ],
+    "checked_files": 15,
+    "team_rows": 200,
+    "seasons": 10,
+    "models": {
+      "style": "unavailable",
+      "action": "unavailable",
+      "players": "ok",
+      "event": "ok",
+      "points": "not_requested"
+    }
+  },
+  "reduced": {
+    "status": "completed_with_limits",
+    "errors": [],
+    "warnings": [
+      "style 显式剔除指标：penalties_won_per_match",
+      "action 显式剔除指标：penalties_won_per_match"
+    ],
+    "checked_files": 28,
+    "team_rows": 200,
+    "seasons": 10,
+    "models": {
+      "style": "ok",
+      "action": "ok",
+      "players": "ok",
+      "event": "ok",
+      "points": "not_requested"
+    }
+  },
+  "style": {
+    "n": 200,
+    "factors": 3,
+    "variables": [
+      "shots_on_target_per_match",
+      "goals_per_match",
+      "goals_per_sot",
+      "cross_share_of_shots_and_crosses",
+      "offsides_to_shots_ratio",
+      "goals_against_per_match",
+      "clean_sheet_pct",
+      "tackles_won_per_match",
+      "interceptions_per_match",
+      "shots_on_target_against_per_match",
+      "players_used"
+    ],
+    "imputed_cells": 0,
+    "dropped_rows": 0,
+    "common_variance_share": 0.6315390051882861
+  },
+  "action": {
+    "n": 200,
+    "components": 3,
+    "variables": [
+      "shots_per_match",
+      "shots_on_target_per_match",
+      "assists_per_match",
+      "cross_volume_per_match",
+      "tackles_won_per_match",
+      "interceptions_per_match",
+      "fouls_drawn_per_match"
+    ],
+    "imputed_cells": 0,
+    "dropped_rows": 0,
+    "explained_total": 0.8140381642111799
+  },
+  "source_url": "https://fbref.com/en/comps/9/2025-2026/2025-2026-Premier-League-Stats",
+  "html_checks": {
+    "figures": 5,
+    "tables": 8,
+    "external_images": 0
+  },
+  "tests": {
+    "total": 27,
+    "status": "passed"
+  }
+}
