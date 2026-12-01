@@ -1,0 +1,65 @@
+{
+  "scope": "指定目录中的本地工作副本；GitHub main尚未修改",
+  "recovery_commit": "9b42190ee8d96940a778ea6e7460ac5d9daedd52",
+  "deleted": [
+    {
+      "path": "指导记录.md",
+      "reason": "毕业论文指导和写作进度记录",
+      "sha256": "550c3e25bbd207da173d78dd465a8c6894ed0e8104828ed4168b631b8540c591"
+    },
+    {
+      "path": "研究方案与写作提纲.md",
+      "reason": "毕业论文写作提纲",
+      "sha256": "839d6990c8679d1e2e31f2482e47f3a6be84615fb11496693748eb7e548dc9ef"
+    },
+    {
+      "path": "chapter4_methodology_theoretical_basis.md",
+      "reason": "论文章节理论基础草稿；运行方法另行整理",
+      "sha256": "ce4d3b0d244bd506f4e2343ec8f762da58ed25f2ce765fcc7a009eac928eda56"
+    },
+    {
+      "path": "data/derived/CHAPTER2_FINAL_WRITEUP_12VARS.md",
+      "reason": "第二章成稿过程文档",
+      "sha256": "407f57b3dc974cbb5b0c4490a8a77e5a74948d272588a55fc5d03853a05221d1"
+    },
+    {
+      "path": "data/derived/CHAPTER2_WRITEUP_12VARS.md",
+      "reason": "第二章早期草稿",
+      "sha256": "c6d758bfe18a653ac53420df8a958dc52c9280bdda593723cb3eafd7dff1dc2f"
+    },
+    {
+      "path": "chapter3_competitiveness/CHAPTER3_COMPETITIVENESS_REPORT.md",
+      "reason": "第三章章节文稿；保留其数据和图表",
+      "sha256": "e1d032c52714f8cd563f2f0c8364b6fb2bedabaf1ccf7fd95cb8881effe1d230"
+    },
+    {
+      "path": "chapter3_competitiveness/manutd_story_charts/MANUTD_STORY_CHARTS_NOTES.md",
+      "reason": "章节叙事图表与建议写法；保留底层数据",
+      "sha256": "4dfd4eeaa009e7b84d16b4a4804fa380b32158123317f91ee12b693a42f33514"
+    },
+    {
+      "path": "references/thesis-alignment.md",
+      "reason": "论文版本对齐操作文档；有效方法约定转入analysis-methods.md",
+      "sha256": "a2192084d2a1764d83b0e44e5d42d384b4e4723d945a2352e4736d377788babe"
+    },
+    {
+      "path": "references/thesis-profile.json",
+      "reason": "论文Word版本摘要和个人写作来源",
+      "sha256": "e1d071e1742989f0f826a8a86cf16ff60539b53b2b2181924e320fa75773bc99"
+    },
+    {
+      "path": "scripts/import_thesis.py",
+      "reason": "论文Word/PDF全文提取入口及其专用依赖",
+      "sha256": "2516e00e48289f66ed41a5606c25c91d7fd30f4eead3a85803fff3e1a924586a"
+    }
+  ],
+  "preserved": [
+    "all_stats.csv",
+    "all_top_stats.csv",
+    "style_metrics_all.csv",
+    "chapter3_competitiveness 下的数据和图表",
+    "data/derived 下非写作材料",
+    "全部通用运行脚本与测试"
+  ],
+  "local_recovery_commit": "2f6ff81"
+}

@@ -9,3 +9,4 @@ local.config.json
 *.pdf
 inputs/
 dist/
+agent-failures/

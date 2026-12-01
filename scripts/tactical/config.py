@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import re
 
-PROJECT_NAME = '英超多赛季数据采集与战术分析'
+PROJECT_NAME = '足球联赛战术分析 Agent'
 LEAGUES = {
     'premier-league': {'name': '英超', 'fbref_id': 9, 'slug': 'Premier-League'},
     'la-liga': {'name': '西甲', 'fbref_id': 12, 'slug': 'La-Liga'},

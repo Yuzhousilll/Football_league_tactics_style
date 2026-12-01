@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Package only the portable runtime and archived research CSVs."""
+"""Package only the portable runtime and archived input CSVs."""
 import argparse
 from pathlib import Path
 import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['SKILL.md','requirements.txt','agents/openai.yaml','configs/premier-league.json','configs/custom-league.json',
-       'scripts/football_report.py','scripts/import_thesis.py','style_metrics_all.csv','all_stats.csv','all_top_stats.csv']
+FILES=['SKILL.md','README.md','AGENTS.md','requirements.txt','agents/openai.yaml','configs/premier-league.json','configs/custom-league.json',
+       'scripts/football_report.py','scripts/football_agent.py','style_metrics_all.csv','all_stats.csv','all_top_stats.csv',
+       'docs/REVIEW.md','docs/cleanup-manifest.json']
 
 
 def package(output):

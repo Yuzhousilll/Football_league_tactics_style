@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "checked_files": 28,
+  "team_rows": 180,
+  "seasons": 9,
+  "models": {
+    "style": "ok",
+    "action": "ok",
+    "players": "ok",
+    "event": "ok",
+    "points": "not_requested"
+  }
+}
